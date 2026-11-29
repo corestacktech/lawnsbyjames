@@ -18,7 +18,7 @@ const bookHref = `/book?suburb=${encodeURIComponent(s.name)}&size=${encodeURICom
 
 const pageFaqs = [
   s.faq,
-  { q: `What day do you mow in ${s.name}?`, a: `${s.roundDay}. Every ${s.name} customer is on our ${s.roundDay} round, so your lawn is cut on the same day each visit.` },
+  { q: `Can I choose which day you mow in ${s.name}?`, a: `Yes. Pick any day from Monday to Saturday when you book, and we can keep the same day for regular visits if you like.` },
   { q: `How much is lawn mowing in ${s.name}?`, a: `Most ${s.name} lawns are on our ${plan.name} plan: ${formatPlanPrice(plan, 'regular')} per visit on a regular round, or ${formatPlanPrice(plan, 'oneOff')} one-off. Edges, whipper snipping, blow-down and clippings are included.` },
   ...faqs.slice(0, 2),
 ];
@@ -26,7 +26,7 @@ const url = new URL(`/lawn-mowing-${s.slug}`, Astro.site).toString();
 ---
 <Base
   title={`Lawn Mowing ${s.name} NSW ${s.postcode} | From $${plan.regular} | ${business.name}`}
-  description={`Local lawn mowing in ${s.name} every ${s.roundDay}. ${plan.name} lawns ${formatPlanPrice(plan, 'regular')} per visit, edges and clippings included. Book online or call ${business.phone}.`}
+  description={`Local lawn mowing in ${s.name}, any day Monday to Saturday. ${plan.name} lawns ${formatPlanPrice(plan, 'regular')} per visit, edges and clippings included. Book online or call ${business.phone}.`}
   schema={[
     {
       '@context': 'https://schema.org',
@@ -58,7 +58,7 @@ const url = new URL(`/lawn-mowing-${s.slug}`, Astro.site).toString();
     crumbs={[{ name: 'Service areas', href: '/service-areas' }, { name: s.name, href: `/lawn-mowing-${s.slug}` }]}
     eyebrow={`Lawn mowing · ${s.name} ${s.postcode}`}
     title={`Lawn mowing ${s.name}`}
-    accent={`every ${s.roundDay}.`}
+    accent={`on the day you choose.`}
     lead={`Mow, edge, whipper snip and blow, with clippings taken away. ${plan.name} lawns from $${plan.regular} per visit.`}
     bookHref={bookHref}
   />
@@ -68,7 +68,7 @@ const url = new URL(`/lawn-mowing-${s.slug}`, Astro.site).toString();
       <h2 class="display">Mowing in {s.name}</h2>
       <p class="intro">{s.intro}</p>
       <dl class="facts">
-        <div class="card"><dt>Round day</dt><dd>{s.roundDay}</dd></div>
+        <div class="card"><dt>Mowing days</dt><dd>Monday to Saturday, you choose</dd></div>
         <div class="card"><dt>Typical lawns</dt><dd>{s.lawns}</dd></div>
         <div class="card"><dt>Most common plan</dt><dd>{plan.name} · {formatPlanPrice(plan, 'regular')}/visit</dd></div>
       </dl>
