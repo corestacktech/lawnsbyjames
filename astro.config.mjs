@@ -3,8 +3,8 @@ import { defineConfig } from 'astro/config';
 import node from '@astrojs/node';
 import sitemap from '@astrojs/sitemap';
 
-// TODO: change to the real domain before launch (used for sitemap + SEO tags)
-const SITE_URL = 'https://jameslawnandgarden.com.au';
+// Live domain (used for canonical URLs, sitemap and SEO tags)
+const SITE_URL = 'https://lawnsbyjames.com.au';
 
 export default defineConfig({
   site: SITE_URL,

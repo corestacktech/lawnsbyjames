@@ -1,56 +1,110 @@
 ---
 import Base from '../layouts/Base.astro';
-import Hero from '../components/Hero.astro';
+import PageHero from '../components/PageHero.astro';
 import Services from '../components/Services.astro';
 import Plans from '../components/Plans.astro';
 import BeforeAfter from '../components/BeforeAfter.astro';
 import Reviews from '../components/Reviews.astro';
 import QuoteCta from '../components/QuoteCta.astro';
-import { business, suburbs } from '../data/site';
+import { business, suburbs, suburbBySlug, planByName, formatPlanPrice, streetDeal, faqs, type Suburb } from '../data/site';
 
 export function getStaticPaths() {
   return suburbs.map((s) => ({ params: { suburb: s.slug }, props: { s } }));
 }
-const { s } = Astro.props;
-const nearby = suburbs.filter((x) => x.slug !== s.slug);
+const { s } = Astro.props as { s: Suburb };
+const nearby = s.nearby.map(suburbBySlug).filter((x): x is Suburb => Boolean(x));
+const plan = planByName(s.typicalPlan);
+const bookHref = `/book?suburb=${encodeURIComponent(s.name)}&size=${encodeURIComponent(plan.name)}`;
+
+const pageFaqs = [
+  s.faq,
+  { q: `What day do you mow in ${s.name}?`, a: `${s.roundDay}. Every ${s.name} customer is on our ${s.roundDay} round, so your lawn is cut on the same day each visit.` },
+  { q: `How much is lawn mowing in ${s.name}?`, a: `Most ${s.name} lawns are on our ${plan.name} plan: ${formatPlanPrice(plan, 'regular')} per visit on a regular round, or ${formatPlanPrice(plan, 'oneOff')} one-off. Edges, whipper snipping, blow-down and clippings are included.` },
+  ...faqs.slice(0, 2),
+];
+const url = new URL(`/lawn-mowing-${s.slug}`, Astro.site).toString();
 ---
 <Base
-  title={`Lawn Mowing ${s.name} NSW ${s.postcode} | ${business.name}`}
-  description={`Local lawn mowing in ${s.name}, ${s.note}. Mow, edge and blow, hedges and garden care on fortnightly or monthly rounds. Free same-day quote.`}
+  title={`Lawn Mowing ${s.name} NSW ${s.postcode} | From $${plan.regular} | ${business.name}`}
+  description={`Local lawn mowing in ${s.name} every ${s.roundDay}. ${plan.name} lawns ${formatPlanPrice(plan, 'regular')} per visit, edges and clippings included. Book online or call ${business.phone}.`}
+  schema={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: `Lawn mowing ${s.name}`,
+      serviceType: 'Lawn mowing',
+      provider: { '@type': 'LandscapingBusiness', name: business.name, telephone: business.phone },
+      areaServed: { '@type': 'Place', name: `${s.name} NSW ${s.postcode}` },
+      offers: { '@type': 'Offer', priceCurrency: 'AUD', price: String(plan.regular), description: `${plan.name} lawn, per visit on a regular round` },
+      url,
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: pageFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).toString() },
+        { '@type': 'ListItem', position: 2, name: 'Service areas', item: new URL('/service-areas', Astro.site).toString() },
+        { '@type': 'ListItem', position: 3, name: `Lawn mowing ${s.name}`, item: url },
+      ],
+    },
+  ]}
 >
-  <Hero
-    badge={`Lawn mowing · ${s.name} ${s.postcode}`}
-    line1={`${s.name}'s`}
-    line2="sharpest lawns."
-    lead={`Regular lawn mowing and garden care in ${s.name}, ${s.note}. Same crew, same day, every round.`}
+  <PageHero
+    crumbs={[{ name: 'Service areas', href: '/service-areas' }, { name: s.name, href: `/lawn-mowing-${s.slug}` }]}
+    eyebrow={`Lawn mowing · ${s.name} ${s.postcode}`}
+    title={`Lawn mowing ${s.name}`}
+    accent={`every ${s.roundDay}.`}
+    lead={`Mow, edge, whipper snip and blow, with clippings taken away. ${plan.name} lawns from $${plan.regular} per visit.`}
+    bookHref={bookHref}
   />
 
   <section class="container local">
-    <h2 class="display">Mowing in {s.name}</h2>
-    <p>
-      We mow, edge and tidy lawns across {s.name} every week. Book a fortnightly or monthly round,
-      leave the side gate unlocked, and we'll text you a photo when your lawn is done.
-    </p>
-    <p class="nearby">
-      Also mowing nearby:
-      {nearby.map((n, i) => (
-        <>
-          <a href={`/lawn-mowing-${n.slug}`}>{n.name}</a>{i < nearby.length - 1 ? ', ' : '.'}
-        </>
-      ))}
-    </p>
+    <div class="copy">
+      <h2 class="display">Mowing in {s.name}</h2>
+      <p class="intro">{s.intro}</p>
+      <dl class="facts">
+        <div class="card"><dt>Round day</dt><dd>{s.roundDay}</dd></div>
+        <div class="card"><dt>Typical lawns</dt><dd>{s.lawns}</dd></div>
+        <div class="card"><dt>Most common plan</dt><dd>{plan.name} · {formatPlanPrice(plan, 'regular')}/visit</dd></div>
+      </dl>
+      {streetDeal.enabled && <p class="deal"><strong>{s.name} street deal:</strong> {streetDeal.text}</p>}
+    </div>
   </section>
 
-  <Services />
-  <Plans />
+  <Services suburb={s.name} heading={`Lawn & garden care in ${s.name}`} />
+  <Plans highlight={s.typicalPlan} heading={`${s.name} lawn mowing prices`} />
   <BeforeAfter />
-  <Reviews />
+  <Reviews suburb={s.name} faqs={pageFaqs} heading={`${s.name} questions`} />
+
+  <section class="container nearby">
+    <h2 class="display">Also mowing near {s.name}</h2>
+    <ul>
+      {nearby.map((n) => <li><a href={`/lawn-mowing-${n.slug}`}>Lawn mowing {n.name}</a></li>)}
+      <li><a href="/service-areas" class="all">All service areas →</a></li>
+    </ul>
+  </section>
+
   <QuoteCta suburb={s.name} />
 </Base>
 
 <style>
-  .local { padding-top: 96px; max-width: 900px; display: flex; flex-direction: column; gap: 18px; }
-  .local h2 { font-size: clamp(32px, 4vw, 48px); }
-  .local p { margin: 0; font-size: 18px; color: var(--muted); }
-  .nearby { font-size: 15px !important; }
+  .local { padding-top: 96px; }
+  .copy { max-width: 920px; display: flex; flex-direction: column; gap: 24px; }
+  .copy h2 { font-size: clamp(32px, 4vw, 52px); }
+  .intro { margin: 0; font-size: 19px; color: var(--muted); }
+  .facts { margin: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .facts .card { padding: 20px 22px; }
+  dt { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--lime); }
+  dd { margin: 6px 0 0; color: #fff; font-weight: 600; }
+  .deal { margin: 0; background: rgba(139,209,47,.1); border: 1px solid rgba(139,209,47,.35); border-radius: 16px; padding: 16px 20px; color: #fff; }
+  .nearby { display: flex; flex-direction: column; gap: 20px; padding-bottom: 24px; }
+  .nearby h2 { font-size: clamp(28px, 3.5vw, 44px); }
+  .nearby ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .nearby a { display: inline-block; padding: 12px 18px; border: 1px solid rgba(255,255,255,.15); border-radius: 999px; color: #e1e7e2; text-decoration: none; }
+  .nearby a:hover, .nearby .all { border-color: var(--lime); color: var(--lime); }
 </style>

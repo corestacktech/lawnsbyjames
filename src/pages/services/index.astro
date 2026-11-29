@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Services from '../../components/Services.astro';
+import Plans from '../../components/Plans.astro';
+import QuoteCta from '../../components/QuoteCta.astro';
+import { business } from '../../data/site';
+---
+<Base
+  title={`Lawn & Garden Services South West Sydney | ${business.name}`}
+  description={`Lawn mowing, hedge trimming, garden maintenance, fertilising and weed control, green waste removal and end-of-lease cleanups in ${business.baseSuburb} and South West Sydney.`}
+>
+  <PageHero
+    crumbs={[{ name: 'Services', href: '/services' }]}
+    eyebrow="Services"
+    title="Lawn & garden care,"
+    accent="one local crew."
+    lead="Regular mowing is the core. Add hedges, weeding, lawn treatments or a clean-up whenever you need them."
+  />
+  <Services heading="Pick a service" />
+  <Plans />
+  <QuoteCta />
+</Base>

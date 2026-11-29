@@ -1,42 +1,50 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
-import { business, suburbs } from '../data/site';
+import { business, suburbs, services } from '../data/site';
 const year = new Date().getFullYear();
 ---
 <footer class="footer">
   <div class="container cols">
     <div class="col">
       <Image src={logo} alt={business.name} height={56} widths={[140, 280]} sizes="140px" />
-      <p class="muted">Lawn mowing and garden care across {business.region}.</p>
+      <p class="muted">Lawn mowing and garden care across {business.region}, based in {business.baseSuburb}.</p>
       <a href={business.phoneHref} class="phone">{business.phone}</a>
+      <a href={`mailto:${business.email}`}>{business.email}</a>
+      <span class="muted">{business.hours}</span>
     </div>
-    <nav class="col" aria-label="Service areas">
-      <div class="head">Service areas</div>
+    <nav class="col" aria-label="Services">
+      <div class="head">Services</div>
       <ul>
-        {suburbs.map((s) => <li><a href={`/lawn-mowing-${s.slug}`}>Lawn mowing {s.name}</a></li>)}
+        {services.map((s) => <li><a href={`/services/${s.slug}`}>{s.name}</a></li>)}
+        <li><a href="/pricing">Pricing</a></li>
+        <li><a href="/book">Book online</a></li>
       </ul>
     </nav>
-    <div class="col">
-      <div class="head">Get in touch</div>
-      <a href={`mailto:${business.email}`}>{business.email}</a>
-      <a href="/book">Book online</a>
-    </div>
+    <nav class="col wide" aria-label="Service areas">
+      <div class="head"><a href="/service-areas">Service areas</a></div>
+      <ul class="areas">
+        {suburbs.map((s) => <li><a href={`/lawn-mowing-${s.slug}`}>{s.name}</a></li>)}
+      </ul>
+    </nav>
   </div>
   <div class="container legal">
     <span>© {year} {business.name}</span>
-    <span>ABN {business.abn}</span>
+    {business.abn && <span>ABN {business.abn}</span>}
   </div>
 </footer>
 
 <style>
   .footer { border-top: 1px solid var(--line); padding: 64px 0 32px; font-size: 15px; }
-  .cols { display: grid; gap: 40px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-  .col { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  .cols { display: grid; gap: 40px; grid-template-columns: minmax(220px, 1fr) minmax(200px, 1fr) minmax(280px, 2fr); }
+  @media (max-width: 860px) { .cols { grid-template-columns: 1fr; } }
+  .col { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
   .col :global(img) { height: 48px; width: auto; }
   .col p { margin: 0; }
   .head { font-weight: 700; color: #fff; }
+  .head a { color: #fff; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .areas { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px 16px; width: 100%; }
   a { color: #c9d1ca; text-decoration: none; }
   a:hover { color: var(--lime); }
   .phone { color: var(--lime); font-family: var(--display); font-weight: 700; font-size: 24px; }

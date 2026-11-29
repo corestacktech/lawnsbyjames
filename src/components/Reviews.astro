@@ -1,9 +1,17 @@
 ---
-import { reviews, faqs } from '../data/site';
+import { reviews as allReviews, faqs as defaultFaqs } from '../data/site';
+
+interface Props {
+  suburb?: string;
+  faqs?: { q: string; a: string }[];
+  heading?: string;
+}
+const { suburb, faqs = defaultFaqs, heading = 'Good questions' } = Astro.props;
+const reviews = suburb ? allReviews.filter((r) => r.suburb === suburb) : allReviews;
 ---
-<section id="reviews" class="container section">
+<section class="container section">
   {reviews.length > 0 && (
-    <div class="block">
+    <div id="reviews" class="block">
       <h2 class="display h2">What the neighbours say</h2>
       <div class="grid-auto">
         {reviews.map((r) => (
@@ -16,8 +24,8 @@ import { reviews, faqs } from '../data/site';
       </div>
     </div>
   )}
-  <div class="block faq">
-    <h2 class="display h2">Good questions</h2>
+  <div id="faq" class="block faq">
+    <h2 class="display h2">{heading}</h2>
     <div class="list">
       {faqs.map((f) => (
         <details class="card">

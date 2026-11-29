@@ -1,27 +1,43 @@
 ---
-import { plans } from '../data/site';
+import { plans, included, acreage, formatPlanPrice } from '../data/site';
+
+interface Props { highlight?: string; heading?: string }
+const { highlight, heading } = Astro.props;
 ---
 <section id="plans" class="wrap">
   <div class="container section">
     <div class="head">
-      <div class="eyebrow">Regular rounds</div>
-      <h2 class="display h2">Pick your block. Set and forget.</h2>
-      <p class="muted">Fortnightly in the growing season, monthly through winter. Cancel any time.</p>
+      <div class="eyebrow">Upfront pricing</div>
+      <h2 class="display h2">{heading ?? 'Pick your block. Set and forget.'}</h2>
+      <p class="muted">Per visit, GST included. Fortnightly in the growing season, monthly through winter. No lock-in.</p>
     </div>
     <div class="grid-auto plans">
-      {plans.map((p) => (
-        <article class:list={['plan', { featured: p.featured }]}>
-          {p.featured && <div class="tag">Most popular</div>}
-          <h3>{p.name}</h3>
-          <div class="price">
-            {p.price != null ? <>${p.price}<span> /visit</span></> : 'Quote'}
-          </div>
-          <ul>{p.blurb.map((b) => <li>{b}</li>)}</ul>
-          <a href={`/book?size=${encodeURIComponent(p.name)}`} class:list={['btn', p.featured ? 'btn-lime' : 'btn-ghost']}>
-            {p.price != null ? `Choose ${p.name}` : 'Get a quote'}
-          </a>
-        </article>
-      ))}
+      {plans.map((p) => {
+        const featured = highlight ? p.name === highlight : p.featured;
+        return (
+          <article class:list={['plan', { featured }]}>
+            {featured && <div class="tag">{highlight ? 'Most common here' : 'Most popular'}</div>}
+            <div class="top">
+              <h3>{p.name}</h3>
+              <div class="area">{p.area}</div>
+            </div>
+            <div class="price">{formatPlanPrice(p, 'regular')}<span> /visit</span></div>
+            <div class="sub">Regular round · one-off {formatPlanPrice(p, 'oneOff')}</div>
+            <p class="blurb">{p.blurb}</p>
+            <a href={`/book?size=${encodeURIComponent(p.name)}`} class:list={['btn', featured ? 'btn-lime' : 'btn-ghost']}>Book {p.name}</a>
+          </article>
+        );
+      })}
+    </div>
+    <div class="foot">
+      <div class="inc">
+        <span class="label">Every visit includes</span>
+        {included.map((i) => <span class="pill">{i}</span>)}
+      </div>
+      <div class="links">
+        <span>{acreage.label}: {acreage.price}</span>
+        <a href="/pricing">Full price list &amp; add-ons →</a>
+      </div>
     </div>
   </div>
 </section>
@@ -31,13 +47,22 @@ import { plans } from '../data/site';
   .head { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; margin-bottom: 56px; }
   .head p { margin: 0; font-size: 17px; }
   .plans { align-items: stretch; }
-  .plan { position: relative; background: var(--panel-2); border: 1px solid var(--line); border-radius: 28px; padding: 40px 36px; display: flex; flex-direction: column; gap: 22px; }
+  .plan { position: relative; background: var(--panel-2); border: 1px solid var(--line); border-radius: 28px; padding: 40px 36px; display: flex; flex-direction: column; gap: 14px; }
   .plan.featured { background: linear-gradient(170deg, #1a2a12, #101a0c); border: 2px solid var(--lime); }
   .tag { position: absolute; top: -15px; left: 36px; background: var(--lime); color: var(--ink); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; padding: 6px 14px; border-radius: 999px; text-transform: uppercase; }
-  h3 { margin: 0; font-size: 15px; font-weight: 600; color: var(--muted-2); }
+  .top { display: flex; flex-direction: column; gap: 2px; }
+  h3 { margin: 0; font-size: 18px; font-weight: 700; color: #fff; }
   .featured h3 { color: var(--lime-soft); }
-  .price { font-family: var(--display); font-weight: 700; font-size: 52px; line-height: 1; color: #fff; }
+  .area { font-size: 14px; color: var(--muted-2); }
+  .price { font-family: var(--display); font-weight: 700; font-size: 52px; line-height: 1; color: #fff; margin-top: 8px; }
   .price span { font-size: 17px; font-weight: 500; color: var(--muted-2); }
-  ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; color: var(--muted); font-size: 15px; }
+  .sub { font-size: 14px; color: var(--muted); }
+  .blurb { margin: 0 0 8px; color: var(--muted); font-size: 15px; }
   .btn { margin-top: auto; }
+  .foot { margin-top: 32px; display: flex; flex-direction: column; gap: 16px; align-items: center; text-align: center; }
+  .inc { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
+  .label { font-size: 14px; font-weight: 600; color: #fff; margin-right: 4px; }
+  .pill { font-size: 13px; color: #c9d1ca; border: 1px solid rgba(255,255,255,.15); border-radius: 999px; padding: 6px 12px; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: center; font-size: 15px; color: var(--muted); }
+  .links a { font-weight: 600; text-decoration: none; }
 </style>

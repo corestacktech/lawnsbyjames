@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import hero from '../assets/hero.jpg';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  accent?: string;
+  lead: string;
+  crumbs?: { name: string; href: string }[];
+  bookHref?: string;
+}
+const { eyebrow, title, accent, lead, crumbs = [], bookHref = '/book' } = Astro.props;
+---
+<section class="ph">
+  <Image src={hero} alt="" class="bg" widths={[800, 1600]} sizes="100vw" loading="eager" />
+  <div class="shade"></div>
+  <div class="container inner">
+    {crumbs.length > 0 && (
+      <nav aria-label="Breadcrumb" class="crumbs">
+        <a href="/">Home</a>
+        {crumbs.map((c) => <><span aria-hidden="true">/</span><a href={c.href}>{c.name}</a></>)}
+      </nav>
+    )}
+    {eyebrow && <div class="eyebrow">{eyebrow}</div>}
+    <h1 class="display">{title}{accent && <><br /><span class="accent">{accent}</span></>}</h1>
+    <p class="lead">{lead}</p>
+    <div class="ctas">
+      <a href={bookHref} class="btn btn-lime">Book a mow</a>
+      <slot name="cta2"><a href="/pricing" class="btn btn-ghost">See prices</a></slot>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ph { position: relative; overflow: hidden; }
+  .ph :global(.bg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,9,8,.96) 0%, rgba(7,9,8,.85) 55%, rgba(7,9,8,.5) 100%), linear-gradient(180deg, rgba(7,9,8,0) 60%, var(--bg)); }
+  .inner { position: relative; padding-top: 72px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; color: var(--muted-2); }
+  .crumbs a { color: var(--muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--lime); }
+  h1 { font-size: clamp(42px, 6vw, 84px); max-width: 900px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+</style>

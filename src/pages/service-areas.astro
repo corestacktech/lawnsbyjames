@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import QuoteCta from '../components/QuoteCta.astro';
+import aerial from '../assets/aerial.jpg';
+import { business, suburbs } from '../data/site';
+
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const rounds = DAYS.map((day) => ({ day, list: suburbs.filter((s) => s.roundDay === day) })).filter((r) => r.list.length);
+---
+<Base
+  title={`Lawn Mowing Service Areas, South West Sydney | ${business.name}`}
+  description={`We mow lawns in ${suburbs.slice(0, 8).map((s) => s.name).join(', ')} and more across South West Sydney, on a set day for each area.`}
+>
+  <PageHero
+    crumbs={[{ name: 'Service areas', href: '/service-areas' }]}
+    eyebrow="Service areas"
+    title="Every suburb has"
+    accent="its own round day."
+    lead={`We mow one area per day from our base in ${business.baseSuburb}, so you get the same day every visit and less time on the road means fairer prices.`}
+  />
+
+  <section class="container section">
+    <div class="rounds">
+      {rounds.map((r) => (
+        <div class="card round">
+          <div class="day">{r.day}</div>
+          <ul>
+            {r.list.map((s) => (
+              <li><a href={`/lawn-mowing-${s.slug}`}>Lawn mowing {s.name} <span>{s.postcode}</span></a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <p class="muted note">Not on the list? Call or text <a href={business.phoneHref}>{business.phone}</a>. If you're nearby, we can usually fit you in.</p>
+  </section>
+
+  <div class="container">
+    <Image src={aerial} alt="Aerial view of freshly mown lawns along a suburban street" widths={[800, 1400]} sizes="(max-width: 1280px) 100vw, 1216px" class="aerial" />
+  </div>
+
+  <QuoteCta />
+</Base>
+
+<style>
+  .rounds { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .round { padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+  .day { font-family: var(--display); font-style: italic; font-weight: 800; font-size: 26px; text-transform: uppercase; color: var(--lime); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  li a { color: #fff; text-decoration: none; font-weight: 500; }
+  li a:hover { color: var(--lime); }
+  li span { color: var(--muted-2); font-size: 13px; margin-left: 4px; }
+  .note { margin-top: 32px; }
+  .container :global(.aerial) { width: 100%; height: 360px; object-fit: cover; border-radius: 28px; }
+</style>

@@ -182,8 +182,13 @@ const pays = [
   let step = 1;
 
   // Pre-select block size from ?size= (links from the Plans section)
-  const pre = new URLSearchParams(location.search).get('size');
+  const params = new URLSearchParams(location.search);
+  const pre = params.get('size');
   if (pre) form.querySelectorAll<HTMLInputElement>('input[name=size]').forEach((r) => (r.checked = r.value === pre));
+  // Pre-select suburb from ?suburb= (links from suburb pages)
+  const preSuburb = params.get('suburb');
+  const suburbSelect = form.querySelector<HTMLSelectElement>('select[name=suburb]');
+  if (preSuburb && suburbSelect) [...suburbSelect.options].forEach((o) => (o.selected = o.value === preSuburb || o.text === preSuburb));
 
   // Next 12 working days (Mon–Sat). TODO: replace with real availability from your booking tool.
   const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];

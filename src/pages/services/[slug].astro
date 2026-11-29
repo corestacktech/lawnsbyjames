@@ -1,0 +1,120 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Reviews from '../../components/Reviews.astro';
+import QuoteCta from '../../components/QuoteCta.astro';
+import after from '../../assets/after.jpg';
+import hedge from '../../assets/hedge.jpg';
+import mower from '../../assets/mower.jpg';
+import before from '../../assets/before.jpg';
+import { business, services, suburbs, included, type Service } from '../../data/site';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+const images = { after, hedge, mower, before } as const;
+const photo = images[s.image ?? 'after'];
+const others = services.filter((x) => x.slug !== s.slug);
+const url = new URL(`/services/${s.slug}`, Astro.site).toString();
+---
+<Base
+  title={`${s.name} Hoxton Park & South West Sydney | ${business.name}`}
+  description={`${s.short} ${s.price} Serving ${business.baseSuburb}, Prestons, Carnes Hill, Edmondson Park and surrounds.`}
+  schema={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: s.name,
+      serviceType: s.name,
+      description: s.intro,
+      provider: { '@type': 'LandscapingBusiness', name: business.name, telephone: business.phone },
+      areaServed: suburbs.map((x) => ({ '@type': 'Place', name: `${x.name} NSW ${x.postcode}` })),
+      url,
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: s.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).toString() },
+        { '@type': 'ListItem', position: 2, name: 'Services', item: new URL('/services', Astro.site).toString() },
+        { '@type': 'ListItem', position: 3, name: s.name, item: url },
+      ],
+    },
+  ]}
+>
+  <PageHero
+    crumbs={[{ name: 'Services', href: '/services' }, { name: s.name, href: `/services/${s.slug}` }]}
+    eyebrow={`${business.region}`}
+    title={s.name}
+    lead={s.short}
+  />
+
+  <section class="container section detail">
+    <div class="copy">
+      <h2 class="display h2">What you get</h2>
+      <p class="intro">{s.intro}</p>
+      <ul class="ticks">{s.includes.map((i) => <li>{i}</li>)}</ul>
+      <div class="price card">
+        <div class="eyebrow">Price</div>
+        <p>{s.price}</p>
+        <a href="/pricing">Full price list →</a>
+      </div>
+      {s.slug !== 'lawn-mowing' && (
+        <p class="muted">Add it to a regular mow ({included.join(', ').toLowerCase()}) and it's all done in one visit.</p>
+      )}
+    </div>
+    <Image src={photo} alt={s.name} widths={[600, 1000]} sizes="(max-width: 900px) 100vw, 520px" class="pic" />
+  </section>
+
+  <section class="container areas">
+    <h2 class="display">{s.name} near you</h2>
+    <ul>
+      {suburbs.map((x) => <li><a href={`/lawn-mowing-${x.slug}`}>{x.name}</a></li>)}
+    </ul>
+  </section>
+
+  <section class="container section others">
+    <h2 class="display">Other services</h2>
+    <div class="grid-auto">
+      {others.map((o) => (
+        <a href={`/services/${o.slug}`} class="card other">
+          <h3>{o.name}</h3>
+          <p>{o.short}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <Reviews faqs={s.faqs} heading={`${s.name} questions`} />
+  <QuoteCta />
+</Base>
+
+<style>
+  .detail { display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start; }
+  .copy { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+  .intro { margin: 0; font-size: 19px; color: var(--muted); }
+  .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .ticks li { display: flex; gap: 12px; align-items: baseline; color: #e1e7e2; }
+  .ticks li::before { content: ''; flex: 0 0 14px; height: 8px; border-left: 2.5px solid var(--lime); border-bottom: 2.5px solid var(--lime); transform: rotate(-45deg) translateY(-2px); }
+  .price { padding: 24px 28px; display: flex; flex-direction: column; gap: 8px; }
+  .price p { margin: 0; font-size: 18px; color: #fff; font-weight: 600; }
+  .price a { font-weight: 600; text-decoration: none; }
+  .detail :global(.pic) { flex: 1 1 400px; min-width: 0; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 28px; border: 1px solid rgba(139,209,47,.3); }
+  .areas { display: flex; flex-direction: column; gap: 20px; }
+  .areas h2, .others h2 { font-size: clamp(28px, 3.5vw, 44px); }
+  .areas ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .areas a { display: inline-block; padding: 10px 16px; border: 1px solid rgba(255,255,255,.15); border-radius: 999px; color: #e1e7e2; text-decoration: none; font-size: 15px; }
+  .areas a:hover { border-color: var(--lime); color: var(--lime); }
+  .others h2 { margin-bottom: 32px; }
+  .other { padding: 26px 28px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; }
+  .other:hover { border-color: rgba(139,209,47,.5); }
+  .other h3 { margin: 0; color: #fff; font-size: 19px; }
+  .other p { margin: 0; color: var(--muted-2); font-size: 15px; }
+</style>
