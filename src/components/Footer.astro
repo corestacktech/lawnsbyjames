@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { business, suburbs } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container cols">
+    <div class="col">
+      <Image src={logo} alt={business.name} height={56} widths={[140, 280]} sizes="140px" />
+      <p class="muted">Lawn mowing and garden care across {business.region}.</p>
+      <a href={business.phoneHref} class="phone">{business.phone}</a>
+    </div>
+    <nav class="col" aria-label="Service areas">
+      <div class="head">Service areas</div>
+      <ul>
+        {suburbs.map((s) => <li><a href={`/lawn-mowing-${s.slug}`}>Lawn mowing {s.name}</a></li>)}
+      </ul>
+    </nav>
+    <div class="col">
+      <div class="head">Get in touch</div>
+      <a href={`mailto:${business.email}`}>{business.email}</a>
+      <a href="/book">Book online</a>
+    </div>
+  </div>
+  <div class="container legal">
+    <span>© {year} {business.name}</span>
+    <span>ABN {business.abn}</span>
+  </div>
+</footer>
+
+<style>
+  .footer { border-top: 1px solid var(--line); padding: 64px 0 32px; font-size: 15px; }
+  .cols { display: grid; gap: 40px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .col { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  .col :global(img) { height: 48px; width: auto; }
+  .col p { margin: 0; }
+  .head { font-weight: 700; color: #fff; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  a { color: #c9d1ca; text-decoration: none; }
+  a:hover { color: var(--lime); }
+  .phone { color: var(--lime); font-family: var(--display); font-weight: 700; font-size: 24px; }
+  .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); color: #7d887f; font-size: 14px; }
+</style>

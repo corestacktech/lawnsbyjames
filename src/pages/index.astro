@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import AreasBand from '../components/AreasBand.astro';
+import Services from '../components/Services.astro';
+import Plans from '../components/Plans.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import StreetBanner from '../components/StreetBanner.astro';
+import Reviews from '../components/Reviews.astro';
+import QuoteCta from '../components/QuoteCta.astro';
+import { business } from '../data/site';
+---
+<Base
+  title={`Lawn Mowing ${business.baseSuburb} & South West Sydney | ${business.name}`}
+  description={`Reliable lawn mowing, edging and garden care in ${business.baseSuburb}, Prestons, Carnes Hill, Edmondson Park and surrounds. Free same-day quotes.`}
+>
+  <Hero />
+  <AreasBand />
+  <Services />
+  <Plans />
+  <BeforeAfter />
+  <StreetBanner />
+  <Reviews />
+  <QuoteCta />
+</Base>

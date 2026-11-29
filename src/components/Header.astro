@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { business } from '../data/site';
+---
+<header class="site-header">
+  <div class="container bar">
+    <a href="/" aria-label={`${business.name} home`} class="brand">
+      <Image src={logo} alt={business.name} height={64} widths={[160, 320]} sizes="160px" loading="eager" />
+    </a>
+    <nav aria-label="Main" class="nav">
+      <a href="/#services">Services</a>
+      <a href="/#plans">Plans</a>
+      <a href="/#areas">Areas</a>
+      <a href="/#reviews">Reviews</a>
+    </nav>
+    <div class="actions">
+      <a href={business.phoneHref} class="phone">{business.phone}</a>
+      <a href="/book" class="btn btn-lime btn-sm">Book a mow</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(7, 9, 8, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 12px; padding-bottom: 12px; }
+  .brand :global(img) { height: 56px; width: auto; }
+  .nav { display: flex; gap: 32px; font-size: 15px; font-weight: 500; }
+  .nav a { color: #c9d1ca; text-decoration: none; }
+  .nav a:hover { color: #fff; }
+  .actions { display: flex; align-items: center; gap: 18px; }
+  .phone { color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; }
+  @media (max-width: 900px) { .nav { display: none; } }
+  @media (max-width: 560px) { .phone { display: none; } .brand :global(img) { height: 46px; } }
+</style>

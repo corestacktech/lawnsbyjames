@@ -1,0 +1,16 @@
+---
+import { suburbs } from '../data/site';
+---
+<div id="areas" class="band">
+  <ul class="container">
+    {suburbs.map((s) => <li><a href={`/lawn-mowing-${s.slug}`}>{s.name}</a></li>)}
+  </ul>
+</div>
+
+<style>
+  .band { background: var(--lime); color: var(--ink); }
+  ul { list-style: none; margin: 0 auto; padding-top: 22px; padding-bottom: 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 36px; font-family: var(--display); font-style: italic; font-weight: 800; font-size: 20px; letter-spacing: 1px; text-transform: uppercase; }
+  li + li::before { content: '·'; margin-right: 36px; }
+  a { color: var(--ink); text-decoration: none; }
+  a:hover { color: #000; text-decoration: underline; text-underline-offset: 4px; }
+</style>

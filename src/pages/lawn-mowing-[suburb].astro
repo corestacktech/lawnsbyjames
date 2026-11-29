@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import Plans from '../components/Plans.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import Reviews from '../components/Reviews.astro';
+import QuoteCta from '../components/QuoteCta.astro';
+import { business, suburbs } from '../data/site';
+
+export function getStaticPaths() {
+  return suburbs.map((s) => ({ params: { suburb: s.slug }, props: { s } }));
+}
+const { s } = Astro.props;
+const nearby = suburbs.filter((x) => x.slug !== s.slug);
+---
+<Base
+  title={`Lawn Mowing ${s.name} NSW ${s.postcode} | ${business.name}`}
+  description={`Local lawn mowing in ${s.name}, ${s.note}. Mow, edge and blow, hedges and garden care on fortnightly or monthly rounds. Free same-day quote.`}
+>
+  <Hero
+    badge={`Lawn mowing · ${s.name} ${s.postcode}`}
+    line1={`${s.name}'s`}
+    line2="sharpest lawns."
+    lead={`Regular lawn mowing and garden care in ${s.name}, ${s.note}. Same crew, same day, every round.`}
+  />
+
+  <section class="container local">
+    <h2 class="display">Mowing in {s.name}</h2>
+    <p>
+      We mow, edge and tidy lawns across {s.name} every week. Book a fortnightly or monthly round,
+      leave the side gate unlocked, and we'll text you a photo when your lawn is done.
+    </p>
+    <p class="nearby">
+      Also mowing nearby:
+      {nearby.map((n, i) => (
+        <>
+          <a href={`/lawn-mowing-${n.slug}`}>{n.name}</a>{i < nearby.length - 1 ? ', ' : '.'}
+        </>
+      ))}
+    </p>
+  </section>
+
+  <Services />
+  <Plans />
+  <BeforeAfter />
+  <Reviews />
+  <QuoteCta suburb={s.name} />
+</Base>
+
+<style>
+  .local { padding-top: 96px; max-width: 900px; display: flex; flex-direction: column; gap: 18px; }
+  .local h2 { font-size: clamp(32px, 4vw, 48px); }
+  .local p { margin: 0; font-size: 18px; color: var(--muted); }
+  .nearby { font-size: 15px !important; }
+</style>

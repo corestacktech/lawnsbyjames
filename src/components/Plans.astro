@@ -1,0 +1,43 @@
+---
+import { plans } from '../data/site';
+---
+<section id="plans" class="wrap">
+  <div class="container section">
+    <div class="head">
+      <div class="eyebrow">Regular rounds</div>
+      <h2 class="display h2">Pick your block. Set and forget.</h2>
+      <p class="muted">Fortnightly in the growing season, monthly through winter. Cancel any time.</p>
+    </div>
+    <div class="grid-auto plans">
+      {plans.map((p) => (
+        <article class:list={['plan', { featured: p.featured }]}>
+          {p.featured && <div class="tag">Most popular</div>}
+          <h3>{p.name}</h3>
+          <div class="price">
+            {p.price != null ? <>${p.price}<span> /visit</span></> : 'Quote'}
+          </div>
+          <ul>{p.blurb.map((b) => <li>{b}</li>)}</ul>
+          <a href={`/book?size=${encodeURIComponent(p.name)}`} class:list={['btn', p.featured ? 'btn-lime' : 'btn-ghost']}>
+            {p.price != null ? `Choose ${p.name}` : 'Get a quote'}
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .wrap { background: #0c100d; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .head { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; margin-bottom: 56px; }
+  .head p { margin: 0; font-size: 17px; }
+  .plans { align-items: stretch; }
+  .plan { position: relative; background: var(--panel-2); border: 1px solid var(--line); border-radius: 28px; padding: 40px 36px; display: flex; flex-direction: column; gap: 22px; }
+  .plan.featured { background: linear-gradient(170deg, #1a2a12, #101a0c); border: 2px solid var(--lime); }
+  .tag { position: absolute; top: -15px; left: 36px; background: var(--lime); color: var(--ink); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; padding: 6px 14px; border-radius: 999px; text-transform: uppercase; }
+  h3 { margin: 0; font-size: 15px; font-weight: 600; color: var(--muted-2); }
+  .featured h3 { color: var(--lime-soft); }
+  .price { font-family: var(--display); font-weight: 700; font-size: 52px; line-height: 1; color: #fff; }
+  .price span { font-size: 17px; font-weight: 500; color: var(--muted-2); }
+  ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; color: var(--muted); font-size: 15px; }
+  .btn { margin-top: auto; }
+</style>

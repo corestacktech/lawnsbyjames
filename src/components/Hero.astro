@@ -1,0 +1,75 @@
+---
+import { Image } from 'astro:assets';
+import hero from '../assets/hero.jpg';
+import mower from '../assets/mower.jpg';
+import { business } from '../data/site';
+
+interface Props {
+  badge?: string;
+  line1?: string;
+  line2?: string;
+  lead?: string;
+}
+const {
+  badge = `Now booking · ${business.baseSuburb} & surrounds`,
+  line1 = 'Sharp lawns.',
+  line2 = 'Every visit.',
+  lead = 'Mowing, edging and garden care for South West Sydney homes. Book a regular round and never think about your lawn again.',
+} = Astro.props;
+---
+<section class="hero">
+  <Image src={hero} alt="" class="bg" widths={[800, 1400, 2000]} sizes="100vw" loading="eager" fetchpriority="high" />
+  <div class="shade"></div>
+  <div class="fade"></div>
+  <div class="container inner">
+    <div class="copy">
+      <div class="badge"><span class="dot"></span>{badge}</div>
+      <h1 class="display h1">{line1}<br /><span class="accent">{line2}</span></h1>
+      <p class="lead">{lead}</p>
+      <div class="ctas">
+        <a href="/book" class="btn btn-lime">Get my free quote</a>
+        <a href="/#plans" class="btn btn-ghost">See plans</a>
+      </div>
+      <ul class="ticks">
+        <li>Photo after every job</li>
+        <li>Fortnightly or monthly</li>
+        <li>Clippings taken away</li>
+      </ul>
+    </div>
+    <div class="visual">
+      <div class="frame">
+        <Image src={mower} alt="Lime green push mower cutting a striped lawn at dusk" widths={[600, 1000]} sizes="(max-width: 900px) 100vw, 560px" loading="eager" />
+      </div>
+      <div class="chip">
+        <div class="stripe"></div>
+        <div>
+          <div class="chip-title">Rounds start weekly</div>
+          <div class="chip-sub">Pick your day when you book</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; overflow: hidden; }
+  .hero :global(.bg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,9,8,.96) 0%, rgba(7,9,8,.82) 45%, rgba(7,9,8,.35) 100%); }
+  .fade { position: absolute; left: 0; right: 0; bottom: 0; height: 160px; background: linear-gradient(180deg, rgba(7,9,8,0), var(--bg)); }
+  .inner { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 64px; padding-top: 110px; padding-bottom: 140px; }
+  .copy { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+  .badge { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(139,209,47,.4); border-radius: 999px; padding: 8px 16px; font-size: 13px; font-weight: 600; letter-spacing: 1.5px; color: #9be03a; text-transform: uppercase; background: rgba(7,9,8,.5); }
+  .dot { width: 8px; height: 8px; border-radius: 4px; background: var(--lime); box-shadow: 0 0 12px var(--lime); }
+  .ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+  .ticks { list-style: none; margin: 0; padding: 12px 0 0; display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 14px; color: #c9d1ca; }
+  .ticks li { display: flex; align-items: center; gap: 8px; }
+  .ticks li::before { content: ''; width: 16px; height: 9px; border-left: 2.5px solid var(--lime); border-bottom: 2.5px solid var(--lime); transform: rotate(-45deg) translateY(-3px); }
+  .visual { flex: 1 1 460px; min-width: 0; position: relative; }
+  .frame { border-radius: 32px; overflow: hidden; aspect-ratio: 4 / 3; border: 1px solid rgba(139,209,47,.35); box-shadow: 0 40px 140px rgba(139,209,47,.28); }
+  .frame :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .chip { position: absolute; left: -20px; bottom: -28px; background: #fff; color: #0b110c; border-radius: 18px; padding: 16px 20px; display: flex; align-items: center; gap: 14px; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+  .stripe { width: 44px; height: 44px; border-radius: 12px; background: repeating-linear-gradient(120deg, var(--lime-2) 0 10px, var(--lime) 10px 20px); }
+  .chip-title { font-weight: 700; font-size: 15px; }
+  .chip-sub { font-size: 13px; color: #4a554c; }
+  @media (max-width: 640px) { .chip { left: 12px; } .inner { padding-top: 64px; padding-bottom: 100px; } }
+</style>

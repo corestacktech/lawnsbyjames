@@ -1,0 +1,43 @@
+---
+import { reviews, faqs } from '../data/site';
+---
+<section id="reviews" class="container section">
+  {reviews.length > 0 && (
+    <div class="block">
+      <h2 class="display h2">What the neighbours say</h2>
+      <div class="grid-auto">
+        {reviews.map((r) => (
+          <figure class="card review">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>{r.quote}</blockquote>
+            <figcaption>{r.name} · {r.suburb}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  )}
+  <div class="block faq">
+    <h2 class="display h2">Good questions</h2>
+    <div class="list">
+      {faqs.map((f) => (
+        <details class="card">
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .block { display: flex; flex-direction: column; gap: 40px; }
+  .block + .block { margin-top: 96px; }
+  .review { margin: 0; padding: 32px; display: flex; flex-direction: column; gap: 18px; }
+  .stars { color: var(--lime); letter-spacing: 3px; font-size: 18px; }
+  blockquote { margin: 0; font-size: 17px; color: var(--text); }
+  figcaption { font-size: 14px; color: var(--muted-2); }
+  .list { display: grid; gap: 12px; max-width: 900px; }
+  details { padding: 22px 26px; }
+  summary { font-size: 18px; font-weight: 600; color: #fff; cursor: pointer; }
+  details p { margin: 12px 0 0; color: var(--muted); }
+</style>

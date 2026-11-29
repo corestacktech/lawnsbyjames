@@ -1,0 +1,353 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import grass from '../assets/grass.jpg';
+import mower from '../assets/mower.jpg';
+import after from '../assets/after.jpg';
+import { business, suburbs } from '../data/site';
+
+const sizes = [
+  { v: 'Courtyard', sub: 'Townhouse / new estate' },
+  { v: 'Suburban', sub: 'Front & back yard' },
+  { v: 'Large block', sub: 'Acreage & big blocks' },
+];
+const freqs = [
+  { v: 'One-off', sub: 'Just this once' },
+  { v: 'Fortnightly', sub: 'Best for summer' },
+  { v: 'Monthly', sub: 'Light upkeep' },
+];
+const extras = ['Hedge trim', 'Garden bed weeding', 'Green waste removal', 'Fertilise & weed'];
+const access = ['Side gate is unlocked', "I'll be home", 'Gate code / key'];
+const times = [
+  { v: 'Morning', sub: '7am – 12pm' },
+  { v: 'Afternoon', sub: '12pm – 5pm' },
+  { v: 'Any time', sub: 'Fastest booking' },
+];
+const pays = [
+  { v: 'Card, after each visit', sub: 'Invoice link by text' },
+  { v: 'Bank transfer', sub: 'Invoice by email' },
+];
+---
+<Base title={`Book a Mow | ${business.name}`} description="Book lawn mowing in four quick steps. No payment today. Price confirmed by text.">
+  <div class="page">
+    <Image src={grass} alt="" widths={[800, 1600]} sizes="100vw" class="top-bg" loading="eager" />
+    <div class="top-shade"></div>
+
+    <div class="container inner">
+      <div data-head class="head">
+        <h1 class="display h1">Book your <span class="accent">mow</span></h1>
+        <p class="lead">Four quick steps. No payment today. You'll get a confirmed price by text.</p>
+        <ol class="progress" aria-label="Booking progress">
+          <li data-prog="1">1. Service</li>
+          <li data-prog="2">2. Address</li>
+          <li data-prog="3">3. Date</li>
+          <li data-prog="4">4. Details</li>
+        </ol>
+      </div>
+
+      <form data-booking class="layout" novalidate>
+        <div class="panel">
+          <!-- STEP 1 -->
+          <fieldset data-step="1" class="step">
+            <legend class="step-title">What do you need?</legend>
+            <div class="group">
+              <div class="label">Block size</div>
+              <div class="opts three">
+                {sizes.map((o, i) => (
+                  <label class="opt"><input type="radio" name="size" value={o.v} checked={i === 1} /><span><b>{o.v}</b><small>{o.sub}</small></span></label>
+                ))}
+              </div>
+            </div>
+            <div class="group">
+              <div class="label">How often</div>
+              <div class="opts three">
+                {freqs.map((o, i) => (
+                  <label class="opt"><input type="radio" name="frequency" value={o.v} checked={i === 1} /><span><b>{o.v}</b><small>{o.sub}</small></span></label>
+                ))}
+              </div>
+            </div>
+            <div class="group">
+              <div class="label">Add extras (optional)</div>
+              <div class="opts two">
+                {extras.map((x) => (
+                  <label class="opt"><input type="checkbox" name="extras" value={x} /><span><b>{x}</b></span></label>
+                ))}
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- STEP 2 -->
+          <fieldset data-step="2" class="step" hidden>
+            <legend class="step-title">Where's the yard?</legend>
+            <div class="row">
+              <label class="field grow2">Street address<input name="address" type="text" autocomplete="street-address" required /></label>
+              <label class="field grow1">Suburb
+                <select name="suburb">
+                  {suburbs.map((s) => <option>{s.name}</option>)}
+                  <option>Other</option>
+                </select>
+              </label>
+            </div>
+            <div class="group">
+              <div class="label">How do we get in?</div>
+              <div class="opts three">
+                {access.map((a, i) => (
+                  <label class="opt"><input type="radio" name="access" value={a} checked={i === 0} /><span><b>{a}</b></span></label>
+                ))}
+              </div>
+            </div>
+            <label class="field">Anything we should know? (dogs, steep bits, areas to skip)<textarea name="notes" rows="3"></textarea></label>
+            <p class="hint">Photos help us quote spot on. Reply to our confirmation text with a few pics of the yard.</p>
+          </fieldset>
+
+          <!-- STEP 3 -->
+          <fieldset data-step="3" class="step" hidden>
+            <legend class="step-title">Pick your first visit</legend>
+            <p class="hint">We mow one area per day, so your round stays on the same day each time.</p>
+            <div class="days" data-days></div>
+            <div class="group">
+              <div class="label">Arrival window</div>
+              <div class="opts three">
+                {times.map((o, i) => (
+                  <label class="opt"><input type="radio" name="window" value={o.v} checked={i === 2} /><span><b>{o.v}</b><small>{o.sub}</small></span></label>
+                ))}
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- STEP 4 -->
+          <fieldset data-step="4" class="step" hidden>
+            <legend class="step-title">Your details</legend>
+            <div class="row">
+              <label class="field grow1">Full name<input name="name" type="text" autocomplete="name" required /></label>
+              <label class="field grow1">Mobile<input name="phone" type="tel" autocomplete="tel" required /></label>
+            </div>
+            <label class="field">Email<input name="email" type="email" autocomplete="email" /></label>
+            <div class="group">
+              <div class="label">How would you like to pay?</div>
+              <div class="opts two">
+                {pays.map((o, i) => (
+                  <label class="opt"><input type="radio" name="payment" value={o.v} checked={i === 0} /><span><b>{o.v}</b><small>{o.sub}</small></span></label>
+                ))}
+              </div>
+            </div>
+            <label class="check"><input type="checkbox" name="textReminders" value="yes" checked />Text me the day before and when you're on the way</label>
+            <input type="text" name="company" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+          </fieldset>
+
+          <p class="error" data-error role="alert"></p>
+          <div class="nav">
+            <button type="button" class="btn btn-ghost" data-back>← Back</button>
+            <button type="submit" class="btn btn-lime" data-next>Continue →</button>
+          </div>
+        </div>
+
+        <aside class="summary" aria-label="Booking summary">
+          <Image src={mower} alt="" widths={[400, 800]} sizes="380px" class="sum-img" />
+          <div class="sum-body">
+            <div class="eyebrow">Your booking</div>
+            <dl>
+              <div><dt>Service</dt><dd>Mow, edge &amp; blow</dd></div>
+              <div><dt>Block</dt><dd data-sum="size"></dd></div>
+              <div><dt>Frequency</dt><dd data-sum="frequency"></dd></div>
+              <div><dt>Extras</dt><dd data-sum="extras"></dd></div>
+              <div><dt>First visit</dt><dd data-sum="date"></dd></div>
+            </dl>
+            <p class="small">Nothing to pay today. Price confirmed by text before your first visit.</p>
+          </div>
+        </aside>
+      </form>
+
+      <div data-done class="done" hidden>
+        <div class="done-copy">
+          <div class="tick" aria-hidden="true">✓</div>
+          <h2 class="display">You're<br /><span class="accent">booked in.</span></h2>
+          <p class="lead">First visit: <strong data-done-date></strong>. We'll text your confirmed price shortly, and again the day before we arrive.</p>
+          <a href="/" class="btn btn-ghost">Back to home</a>
+        </div>
+        <Image src={after} alt="A freshly mown, striped backyard" widths={[600, 1200]} sizes="(max-width: 900px) 100vw, 560px" class="done-img" />
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-booking]')!;
+  const steps = [...form.querySelectorAll<HTMLFieldSetElement>('[data-step]')];
+  const prog = [...document.querySelectorAll<HTMLElement>('[data-prog]')];
+  const backBtn = form.querySelector<HTMLButtonElement>('[data-back]')!;
+  const nextBtn = form.querySelector<HTMLButtonElement>('[data-next]')!;
+  const errorEl = form.querySelector<HTMLElement>('[data-error]')!;
+  const daysEl = form.querySelector<HTMLElement>('[data-days]')!;
+  let step = 1;
+
+  // Pre-select block size from ?size= (links from the Plans section)
+  const pre = new URLSearchParams(location.search).get('size');
+  if (pre) form.querySelectorAll<HTMLInputElement>('input[name=size]').forEach((r) => (r.checked = r.value === pre));
+
+  // Next 12 working days (Mon–Sat). TODO: replace with real availability from your booking tool.
+  const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const d = new Date();
+  let added = 0;
+  while (added < 12) {
+    d.setDate(d.getDate() + 1);
+    if (d.getDay() === 0) continue;
+    const label = `${DOW[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`;
+    const iso = d.toISOString().slice(0, 10);
+    daysEl.insertAdjacentHTML(
+      'beforeend',
+      `<label class="day"><input type="radio" name="date" value="${iso}" data-label="${label}" ${added === 0 ? 'checked' : ''} />
+        <span><small>${DOW[d.getDay()].toUpperCase()}</small><b>${d.getDate()}</b><small>${MON[d.getMonth()]}</small></span></label>`,
+    );
+    added++;
+  }
+
+  const val = (name: string) => (form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value ?? '');
+  const dateLabel = () => {
+    const r = form.querySelector<HTMLInputElement>('input[name="date"]:checked');
+    return r ? `${r.dataset.label} · ${val('window')}` : 'Not chosen';
+  };
+
+  function summary() {
+    const set = (k: string, v: string) => (document.querySelector(`[data-sum="${k}"]`)!.textContent = v);
+    set('size', val('size'));
+    set('frequency', val('frequency'));
+    const ex = [...form.querySelectorAll<HTMLInputElement>('input[name="extras"]:checked')].map((x) => x.value);
+    set('extras', ex.length ? ex.join(', ') : 'None');
+    set('date', dateLabel());
+  }
+
+  function show(n: number) {
+    step = n;
+    steps.forEach((s) => (s.hidden = Number(s.dataset.step) !== n));
+    prog.forEach((p) => {
+      const i = Number(p.dataset.prog);
+      p.classList.toggle('on', i <= n);
+      p.classList.toggle('current', i === n);
+    });
+    backBtn.style.visibility = n === 1 ? 'hidden' : 'visible';
+    nextBtn.textContent = n === 4 ? 'Confirm booking' : 'Continue →';
+    errorEl.textContent = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function valid(n: number) {
+    const fields = [...steps[n - 1].querySelectorAll<HTMLInputElement>('input[required], select[required]')];
+    const bad = fields.find((f) => !f.value.trim());
+    if (bad) {
+      errorEl.textContent = 'Please fill in the highlighted field.';
+      bad.focus();
+      return false;
+    }
+    return true;
+  }
+
+  form.addEventListener('change', summary);
+  backBtn.addEventListener('click', () => show(Math.max(1, step - 1)));
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!valid(step)) return;
+    if (step < 4) return show(step + 1);
+
+    const data: Record<string, unknown> = Object.fromEntries(new FormData(form));
+    data.extras = new FormData(form).getAll('extras');
+    data.dateLabel = dateLabel();
+    data.type = 'booking';
+
+    nextBtn.disabled = true;
+    nextBtn.textContent = 'Sending…';
+    try {
+      const res = await fetch('/api/book', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      if (!res.ok) throw new Error();
+      document.querySelector('[data-done-date]')!.textContent = String(data.dateLabel);
+      form.hidden = true;
+      (document.querySelector('[data-head]') as HTMLElement).hidden = true;
+      (document.querySelector('[data-done]') as HTMLElement).hidden = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch {
+      errorEl.textContent = 'Something went wrong sending your booking. Please call or text us instead.';
+      nextBtn.disabled = false;
+      nextBtn.textContent = 'Confirm booking';
+    }
+  });
+
+  summary();
+  show(1);
+</script>
+
+<style>
+  .page { position: relative; overflow: hidden; }
+  .page :global(.top-bg) { position: absolute; top: 0; left: 0; width: 100%; height: 520px; object-fit: cover; opacity: .45; }
+  .top-shade { position: absolute; top: 0; left: 0; width: 100%; height: 520px; background: linear-gradient(180deg, rgba(7,9,8,.3), var(--bg)); }
+  .inner { position: relative; padding-top: 56px; padding-bottom: 120px; display: flex; flex-direction: column; gap: 36px; }
+  .head { display: flex; flex-direction: column; gap: 14px; }
+  .head .h1 { font-size: clamp(40px, 5.5vw, 76px); }
+  .progress { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; font-size: 14px; font-weight: 600; color: #6e786f; }
+  .progress li { padding-top: 14px; border-top: 6px solid rgba(255,255,255,.12); border-radius: 3px; }
+  .progress li.on { border-top-color: var(--lime); color: var(--lime); }
+  .progress li.current { color: #fff; }
+
+  .layout { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+  .panel { flex: 2 1 620px; min-width: 0; background: rgba(17,23,18,.92); border: 1px solid rgba(255,255,255,.09); border-radius: 32px; padding: 40px; display: flex; flex-direction: column; gap: 28px; backdrop-filter: blur(8px); }
+  .step { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+  .step[hidden] { display: none; }
+  .step-title { font-size: 26px; font-weight: 700; color: #fff; padding: 0; margin-bottom: 24px; }
+  .group { display: flex; flex-direction: column; gap: 12px; }
+  .label { font-size: 13px; font-weight: 700; letter-spacing: 1.5px; color: var(--lime); text-transform: uppercase; }
+  .opts { display: grid; gap: 12px; }
+  .three { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+  .two { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .row { display: flex; flex-wrap: wrap; gap: 16px; }
+  .grow2 { flex: 2 1 320px; }
+  .grow1 { flex: 1 1 220px; }
+  .hint { margin: 0; color: var(--muted-2); font-size: 15px; }
+
+  /* radio / checkbox cards */
+  .opt, .days :global(.day) { position: relative; cursor: pointer; }
+  .opt input, .days :global(.day input) { position: absolute; opacity: 0; pointer-events: none; }
+  .opt span { min-height: 64px; padding: 14px 16px; border-radius: 16px; background: #0b0f0c; border: 2px solid rgba(255,255,255,.12); display: flex; flex-direction: column; justify-content: center; gap: 4px; transition: border-color .15s, background .15s; }
+  .opt b { font-size: 16px; color: #fff; }
+  .opt small { font-size: 13px; color: var(--muted-2); }
+  .opt:hover span { border-color: rgba(139,209,47,.6); }
+  .opt input:checked + span { background: var(--lime); border-color: var(--lime); }
+  .opt input:checked + span b, .opt input:checked + span small { color: var(--ink); }
+  .opt input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
+
+  .days { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+  .days :global(.day span) { min-height: 96px; border-radius: 16px; background: #0b0f0c; border: 2px solid rgba(255,255,255,.12); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #e9eee9; }
+  .days :global(.day b) { font-family: var(--display); font-size: 30px; line-height: 1; }
+  .days :global(.day small) { font-size: 12px; font-weight: 600; opacity: .8; }
+  .days :global(.day:hover span) { border-color: rgba(139,209,47,.6); }
+  .days :global(.day input:checked + span) { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+  .days :global(.day input:focus-visible + span) { outline: 3px solid #fff; outline-offset: 2px; }
+
+  .check { display: flex; align-items: center; gap: 12px; font-size: 15px; color: #c9d1ca; cursor: pointer; }
+  .check input { width: 22px; height: 22px; accent-color: var(--lime); }
+  .error { margin: 0; color: #ffb4a8; min-height: 1.2em; font-size: 15px; }
+  .nav { display: flex; justify-content: space-between; gap: 16px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .nav [data-next] { margin-left: auto; }
+
+  .summary { flex: 1 1 320px; min-width: 0; position: sticky; top: 100px; background: var(--panel); border: 1px solid rgba(139,209,47,.3); border-radius: 32px; overflow: hidden; }
+  .summary :global(.sum-img) { width: 100%; height: 180px; object-fit: cover; }
+  .sum-body { padding: 28px; display: flex; flex-direction: column; gap: 18px; }
+  dl { margin: 0; display: grid; gap: 12px; font-size: 15px; }
+  dl div { display: flex; justify-content: space-between; gap: 12px; }
+  dt { color: var(--muted-2); }
+  dd { margin: 0; color: #fff; font-weight: 600; text-align: right; }
+  .small { margin: 0; font-size: 13px; color: var(--muted-2); }
+
+  .done { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-top: 40px; }
+  .done[hidden] { display: none; }
+  .done-copy { flex: 1 1 440px; display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+  .done-copy h2 { font-size: clamp(44px, 6vw, 80px); }
+  .tick { width: 72px; height: 72px; border-radius: 36px; background: var(--lime); color: var(--ink); display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 800; box-shadow: 0 0 60px rgba(139,209,47,.5); }
+  .done :global(.done-img) { flex: 1 1 440px; min-width: 0; height: auto; border-radius: 32px; aspect-ratio: 4 / 3; object-fit: cover; box-shadow: 0 0 0 2px var(--lime), 0 40px 120px rgba(139,209,47,.25); }
+
+  @media (max-width: 700px) {
+    .panel { padding: 24px; border-radius: 24px; }
+    .summary { position: static; }
+    .progress { font-size: 12px; }
+  }
+</style>
