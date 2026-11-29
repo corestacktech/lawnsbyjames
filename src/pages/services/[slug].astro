@@ -8,13 +8,17 @@ import after from '../../assets/after.jpg';
 import hedge from '../../assets/hedge.jpg';
 import mower from '../../assets/mower.jpg';
 import before from '../../assets/before.jpg';
+import garden from '../../assets/garden.jpg';
+import fertilise from '../../assets/fertilise.jpg';
+import greenwaste from '../../assets/greenwaste.jpg';
+import rental from '../../assets/rental.jpg';
 import { business, services, suburbs, included, type Service } from '../../data/site';
 
 export function getStaticPaths() {
   return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
 }
 const { s } = Astro.props as { s: Service };
-const images = { after, hedge, mower, before } as const;
+const images = { after, hedge, mower, before, garden, fertilise, greenwaste, rental } as const;
 const photo = images[s.image ?? 'after'];
 const others = services.filter((x) => x.slug !== s.slug);
 const url = new URL(`/services/${s.slug}`, Astro.site).toString();

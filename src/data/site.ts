@@ -60,7 +60,7 @@ export type Service = {
   slug: string;
   name: string;
   short: string;
-  image?: 'after' | 'hedge' | 'mower' | 'before';
+  image?: 'after' | 'hedge' | 'mower' | 'before' | 'garden' | 'fertilise' | 'greenwaste' | 'rental';
   icon?: 'leaf' | 'house' | 'trailer' | 'flower';
   intro: string;
   includes: string[];
@@ -100,7 +100,7 @@ export const services: Service[] = [
     slug: 'garden-maintenance',
     name: 'Garden maintenance',
     short: 'Weeding, mulching and tidy-ups to keep garden beds looking sharp.',
-    icon: 'flower',
+    image: 'garden',
     intro:
       'Garden beds weeded, edged and topped up with fresh mulch, plus general tidy-ups around the yard. Book it as a one-off or add it to your regular round.',
     includes: ['Hand weeding of garden beds', 'Bed edges re-cut', 'Fresh mulch supplied and spread (quoted per job)', 'Leaves and debris cleared', 'Green waste taken away'],
@@ -113,7 +113,7 @@ export const services: Service[] = [
     slug: 'lawn-care',
     name: 'Fertilise & weed control',
     short: 'Seasonal feeds and treatments for bindii, clover and onion weed.',
-    icon: 'leaf',
+    image: 'fertilise',
     intro:
       'A greener, thicker lawn with fewer weeds. We apply a seasonal fertiliser and treat broadleaf weeds like bindii, clover and onion weed, timed for spring and autumn when they work best.',
     includes: ['Slow-release seasonal fertiliser', 'Selective weed treatment for broadleaf weeds', 'Advice on watering and mowing height', 'Treatment timed for spring and autumn'],
@@ -126,7 +126,7 @@ export const services: Service[] = [
     slug: 'green-waste-removal',
     name: 'Green waste removal',
     short: 'Trailer-load pickups for branches, clippings and garden rubbish.',
-    icon: 'trailer',
+    image: 'greenwaste',
     intro:
       "Branches, palm fronds, old clippings and garden rubbish loaded and taken away when it's more than your green bin can handle.",
     includes: ['Loading done for you', 'Branches, prunings, leaves and clippings', 'Responsible disposal at a green waste facility', 'Area swept and blown clean'],
@@ -139,7 +139,7 @@ export const services: Service[] = [
     slug: 'end-of-lease-cleanups',
     name: 'End-of-lease & rental cleanups',
     short: 'Inspection-ready yards for tenants, landlords and property managers.',
-    icon: 'house',
+    image: 'rental',
     intro:
       'Get the yard ready for the final inspection or a new tenant: overgrown lawns cut back, edges, hedges and beds tidied, and all green waste removed. We work with tenants, landlords and property managers.',
     includes: ['Overgrown lawn cut back', 'Edges, hedges and beds tidied', 'Weeds pulled from paths and pavers', 'All green waste removed', 'Before and after photos for the agent'],

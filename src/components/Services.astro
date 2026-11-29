@@ -4,12 +4,16 @@ import after from '../assets/after.jpg';
 import hedge from '../assets/hedge.jpg';
 import mower from '../assets/mower.jpg';
 import before from '../assets/before.jpg';
+import garden from '../assets/garden.jpg';
+import fertilise from '../assets/fertilise.jpg';
+import greenwaste from '../assets/greenwaste.jpg';
+import rental from '../assets/rental.jpg';
 import { services } from '../data/site';
 
 interface Props { suburb?: string; heading?: string }
 const { suburb, heading } = Astro.props;
 
-const images = { after, hedge, mower, before } as const;
+const images = { after, hedge, mower, before, garden, fertilise, greenwaste, rental } as const;
 const icons: Record<string, string> = {
   leaf: '<path d="M12 21V9"/><path d="M12 9C12 5 9 3 5 3c0 4 3 6 7 6z"/><path d="M12 13c0-4 3-6 7-6 0 4-3 6-7 6z"/>',
   house: '<path d="M3 21h18"/><path d="M5 21V10l7-6 7 6v11"/>',
