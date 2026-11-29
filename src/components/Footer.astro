@@ -7,7 +7,7 @@ const year = new Date().getFullYear();
 <footer class="footer">
   <div class="container cols">
     <div class="col">
-      <Image src={logo} alt={business.name} height={56} widths={[140, 280]} sizes="140px" />
+      <Image src={logo} alt={business.name} height={120} widths={[180, 360]} sizes="180px" />
       <p class="muted">Lawn mowing and garden care across {business.region}, based in {business.baseSuburb}.</p>
       <a href={business.phoneHref} class="phone">{business.phone}</a>
       <a href={`mailto:${business.email}`}>{business.email}</a>
@@ -39,7 +39,7 @@ const year = new Date().getFullYear();
   .cols { display: grid; gap: 40px; grid-template-columns: minmax(220px, 1fr) minmax(200px, 1fr) minmax(280px, 2fr); }
   @media (max-width: 860px) { .cols { grid-template-columns: 1fr; } }
   .col { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
-  .col :global(img) { height: 48px; width: auto; }
+  .col :global(img) { height: 110px; width: auto; }
   .col p { margin: 0; }
   .head { font-weight: 700; color: #fff; }
   .head a { color: #fff; }

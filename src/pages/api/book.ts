@@ -64,7 +64,7 @@ export const POST: APIRoute = async ({ request }) => {
 
   const apiKey = import.meta.env.RESEND_API_KEY;
   const to = import.meta.env.BOOKINGS_TO_EMAIL;
-  const from = import.meta.env.BOOKINGS_FROM_EMAIL ?? 'James Lawn & Garden <onboarding@resend.dev>';
+  const from = import.meta.env.BOOKINGS_FROM_EMAIL ?? 'Lawns by James <onboarding@resend.dev>';
 
   // No key yet (local dev): log it so you can see the form works.
   if (!apiKey || !to) {

@@ -1,4 +1,4 @@
-# James Lawn & Garden website
+# Lawns by James website
 
 Astro site in the "Night Shift" style, with one page per suburb and a working 4-step booking form.
 

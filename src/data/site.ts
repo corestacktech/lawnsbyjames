@@ -4,7 +4,7 @@
 // ─────────────────────────────────────────────────────────────
 
 export const business = {
-  name: 'James Lawn & Garden',
+  name: 'Lawns by James',
   phone: '0405 273 736',
   phoneHref: 'tel:+61405273736',
   email: 'hello@lawnsbyjames.com.au', // make sure this mailbox exists
